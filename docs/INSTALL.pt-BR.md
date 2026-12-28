@@ -40,7 +40,7 @@ Tranque o PC antes (passo 2.5). Nos ajustes, abra **Visitante**, aperte **Ligar*
 Nenhuma porta é aberta no roteador. Siga o **[tutorial da VPN](VPN.pt-BR.md)**: conta, PC, celular, o texto exato para colar e como testar.
 
 ## 5. Nintendo Switch (desbloqueado)
-**O app ainda não foi publicado nem testado em um console.** O que há hoje são os arquivos do cartão SD:
+O [código do app](https://github.com/RoggerSilveira/PRISMA-Switch) está publicado, mas **não há versão pronta para baixar e ele não foi testado em um console**. Aqui estão também os arquivos do cartão SD:
 - `cartao-sd/atmosphere/hosts/` → `atmosphere/hosts/` no cartão: bloqueia os servidores da Nintendo.
 - `cartao-sd/exosphere.ini` → raiz do cartão: esconde os dados de série do console dos serviços online.
 

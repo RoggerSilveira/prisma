@@ -42,7 +42,7 @@ Lock the PC first (step 2.5). In the settings open **Visitante** (guest), press 
 No router ports are opened. Follow the **[VPN tutorial](VPN.md)**: account, PC, phone, the exact text to paste, and how to test it.
 
 ## 5. Nintendo Switch (unlocked console)
-**The app is not published yet and has not been tested on a console.** What is here today are the SD card files:
+The [app's source code](https://github.com/RoggerSilveira/PRISMA-Switch) is published, but **there is no ready-made download and it has not been tested on a console**. Also here are the SD card files:
 - `cartao-sd/atmosphere/hosts/` → `atmosphere/hosts/` on the card: blocks Nintendo servers.
 - `cartao-sd/exosphere.ini` → root of the card: hides the console's serial data from online services.
 

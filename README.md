@@ -25,7 +25,7 @@ Lending the device to a child or a friend? Pick which games open and for how lon
 ![Guest mode settings](docs/img/pc-guest.jpg)
 
 ## The Switch app
-A fork of [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch) (GPL-3.0) with the same look. **Its code is not published yet.** The images below come from its Windows test build.
+A fork of [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch) (GPL-3.0) with the same look. **[Source code](https://github.com/RoggerSilveira/PRISMA-Switch)**, not tested on a console yet. The images below come from its Windows test build.
 
 ![Switch app home](docs/img/app-home.jpg)
 ![Switch app library](docs/img/app-library.jpg)
