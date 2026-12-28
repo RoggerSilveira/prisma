@@ -44,4 +44,4 @@ Os testes das regras de proteção: `pc\teste\regras.cmd` e depois `pc\teste\reg
 O código, os testes e os documentos foram feitos com ajuda de IA (Claude), a partir das ideias, escolhas e testes de quem mantém o projeto. Não houve auditoria independente.
 
 ## Licença
-A definir para as pastas deste repositório.
+[MIT](LICENSE) para o conteúdo deste repositório. O app do Switch continua em GPL-3.0.
