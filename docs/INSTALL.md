@@ -15,7 +15,7 @@ The PC app is in Portuguese for now, so button names are shown as they appear, w
 3. Do **not** open ports on your router.
 
 ## 2. PRISMA! on the PC
-1. Build it: run `pc\compilar.cmd`.
+1. Build it: run `pc\compilar.cmd`. (`compilar.cmd teste` builds `PRISMA-teste.exe`, with shortcuts used only for testing.)
 2. Copy the resulting `PRISMA.exe` to a folder of its own, for example `C:\prisma\pc`. It must hold nothing else, or step 5 refuses.
 3. Run it. On first use it opens the settings. Steam games appear by themselves; for others use **Adicionar pasta** (add folder) or **Adicionar um jogo** (add a game). Click a cover to hide it. Then **Salvar e começar** (save and start).
 4. Open the settings again (gear icon) and go to **Este PC** (this PC).

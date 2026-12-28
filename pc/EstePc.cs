@@ -65,7 +65,10 @@ static class EstePc {
 
     // ---------------------------------------------------------------- fazer (com administrador)
     public static int Rodar(string[] a) {
-        bool ensaio = a.Length > 4 && a[3] == "ensaio"; string erro;
+        bool ensaio = false; string erro;
+#if TESTE
+        ensaio = a.Length > 4 && a[3] == "ensaio"; // mexe só em cópias, para testar sem administrador
+#endif
         try {
             if (a.Length < 3 || !Regex.IsMatch(a[2], @"^S-1-[0-9-]+$")) erro = "Pedido incompleto.";
             else if (!ensaio && !new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator)) erro = "Falta a permissão de administrador.";

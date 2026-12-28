@@ -1,7 +1,7 @@
 ﻿$m=Split-Path $PSScriptRoot; $f="$PSScriptRoot\ensaio-pc"; $pc="$f\prisma\pc"; $sc="$f\sunshine"
 if(Test-Path $f){ icacls $f /reset /T /C /Q | Out-Null; Remove-Item $f -Recurse -Force }
 New-Item -ItemType Directory -Force $pc,$sc | Out-Null
-Copy-Item "$m\PRISMA.exe" $pc; Copy-Item C:\prisma\pc\dados\config.json $pc; Copy-Item C:\prisma\pc\capas,C:\prisma\pc\capas-hd $pc -Recurse
+Copy-Item "$m\PRISMA-teste.exe" "$pc\PRISMA.exe"; Copy-Item C:\prisma\pc\dados\config.json $pc; Copy-Item C:\prisma\pc\capas,C:\prisma\pc\capas-hd $pc -Recurse
 $real='C:\Program Files\Sunshine\config'; Copy-Item "$real\apps.json.antes-da-tranca" "$sc\apps.json"; Copy-Item "$real\sunshine.conf.antes-da-tranca" "$sc\sunshine.conf"
 $h={ (Get-ChildItem $sc -File | Sort-Object Name | Get-FileHash).Hash -join ',' }; $antes=& $h
 $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value

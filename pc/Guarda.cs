@@ -151,7 +151,11 @@ class Guarda : IDisposable {
     static bool EscolheArquivo(IntPtr h) { // janela de abrir/salvar também mostra as pastas do PC
         bool achou = false; EnumChildWindows(h, (x, l) => { var s = new StringBuilder(64); GetClassName(x, s, 64); if (s.ToString() == "SHELLDLL_DefView") achou = true; return !achou; }, IntPtr.Zero); return achou;
     }
+#if TESTE
     public static readonly bool Ensaio = Environment.GetEnvironmentVariable("PRISMA_ENSAIO") == "1"; // nos testes, age como se houvesse alguém assistindo
+#else
+    public static readonly bool Ensaio = false;
+#endif
     static bool Assistindo() { if (Ensaio) return true; try { return IPGlobalProperties.GetIPGlobalProperties().GetActiveUdpListeners().Any(u => u.Port == 47998 || u.Port == 47999); } catch (NetworkInformationException) { return true; } }
     public static bool Transmitindo() { return Assistindo(); }
 

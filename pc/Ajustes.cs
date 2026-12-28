@@ -294,7 +294,8 @@ class Ajustes : Window {
     }
 
     // Só desenha fora da tela, para conferir o visual; não grava nada.
-    static bool Fotografando;
+    static bool Fotografando = false;
+#if TESTE
     public static void Fotos(string pasta) {
         Fotografando = true;
         Action<string, bool, Action<Ajustes>> f = (nome, prim, antes) => {
@@ -302,4 +303,5 @@ class Ajustes : Window {
             var r = new RenderTargetBitmap(1120, 740, 96, 96, PixelFormats.Pbgra32); r.Render(q); var e = new PngBitmapEncoder(); e.Frames.Add(BitmapFrame.Create(r)); using (var a = File.Create(Path.Combine(pasta, nome + ".png"))) e.Save(a); };
         f("aj1", false, j => j.Ir(0)); f("aj2", false, j => j.Ir(1)); f("aj3", false, j => j.Ir(2)); f("aj5", true, j => { j.Ir(0); j.Mexeu(); }); f("aj4", false, j => { j.visita = new Visitante.Regras { Ligado = true, Minutos = 60, Jogos = j.Achados.Take(3).Select(x => Rede.Id(x.Nome)).ToList() }; j.Ir(3); }); f("aj6", false, j => { j.Ir(0); j.mudou = true; j.Sair(); });
     }
+#endif
 }

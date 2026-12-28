@@ -395,7 +395,7 @@ partial class Janela : Window {
     void AlternarMusica() { semMusica = !semMusica; Salvar(); status.Text = ambiente == null ? "Música desligada no config.json" : semMusica ? "Música desligada" : spotify ? "Música ligada, mas esperando o Spotify parar" : "Música ligada"; }
 
     // ---------- abertura ----------
-    Grid intro; Cena cenaIntro; Image gemaIntro; Grid nomeIntro; readonly TextBlock[] letras = new TextBlock[4]; static System.Media.SoundPlayer somIntro; Border brilho; double tIntro; bool congelada;
+    Grid intro; Cena cenaIntro; Image gemaIntro; Grid nomeIntro; readonly TextBlock[] letras = new TextBlock[4]; static System.Media.SoundPlayer somIntro; Border brilho; double tIntro; bool congelada = false; // só a versão de teste congela as animações
     void Abrir_() {
         cenaIntro = new Cena(false); intro = new Grid { Background = Grad(90, "#01020A", 0, "#050B28", .5, "#0B2560", .76, "#020514", 1) }; intro.Children.Add(cenaIntro.V);
         nomeIntro = new Grid { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, RenderTransformOrigin = new Point(.5, .5) }; string nome = string.Join("\u2009\u200A", Title.ToUpper().Select(x => x.ToString()));
@@ -582,14 +582,18 @@ partial class Janela : Window {
         if (dx == 0 && dy == 0) { proxRepete = DateTime.MinValue; return; } if (ag < proxRepete) return;
         proxRepete = ag.AddMilliseconds(proxRepete == DateTime.MinValue ? 380 : 140); Mover(dy < 0 ? FocusNavigationDirection.Up : dy > 0 ? FocusNavigationDirection.Down : dx < 0 ? FocusNavigationDirection.Left : FocusNavigationDirection.Right);
     }
+#if TESTE
     public bool Exemplo(int i) { if (i >= jogos.Count) return false; sel = jogos.OrderBy(x => x.Nome).ElementAt(i); Mostrar(0); return true; }
+#endif
     public int Jogos { get { return jogos.Count; } }
+#if TESTE
     public void ExemploAbertura(double t) { if (intro == null) Abrir_(); congelada = true; tIntro = t; }
     public void ExemploAba(int de, int para, double t) { congelada = false; tAba = 9; Mostrar(de); Mostrar(para); congelada = true; tAba = t; }
     public void ExemploSaida(int i, double t) { FecharSaida(); congelada = true; Exemplo(i); Lancar(sel.Nome, sel.FundoIm, Carregar(sel.Logo, 800), sel.Cor.Value, null); tSaida = t; }
     // Mede se as animações terminam no lugar certo.
     public string Conferir() { return "aba=" + aba + " desliza=" + desliza.X.ToString("0") + " opacidade=" + corpo.Opacity + " cartoes=" + cartoes.Min(x => x.Opacity) + " linha=" + (Math.Abs(tracoX - abas[aba].TranslatePoint(new Point(0, 0), telaBase).X) < 1.5) + " saida=" + (saida == null); }
     public void Soltar() { congelada = false; }
+#endif
     public void Listar() { foreach (Jogo j in jogos.OrderBy(g => g.Nome)) Console.WriteLine(j.Nome + " | " + j.Abrir + " | cor=" + CorDaArte(Carregar(j.Fundo, 200) ?? j.Icone ?? j.Imagem)); }
     // Prepara a lista, as artes e as cores para o app do Switch.
     // Busca as artes que faltam antes de exportar, com a mesma espera de 7 dias da tela.
@@ -653,30 +657,42 @@ partial class Janela : Window {
         var r = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32); r.Render(v); e.Frames.Add(BitmapFrame.Create(r)); using (var f = File.Create(arq)) e.Save(f);
     }
 
+#if TESTE
     // Desenha apenas o conteúdo do menu, nunca o restante da tela.
     public void Foto(string arq) {
         var r = new RenderTargetBitmap(1920, 1080, 96, 96, PixelFormats.Pbgra32); r.Render((Visual)Content);
         var e = new PngBitmapEncoder(); e.Frames.Add(BitmapFrame.Create(r)); using (var f = File.Create(arq)) e.Save(f);
     }
+#endif
 }
 
 static class Programa {
     [STAThread] static void Main(string[] a) {
+#if TESTE
         if (a.Length > 2 && a[0] == "--arte") { Console.WriteLine(a[2] + ": " + ArtesSteam.Baixar(new Jogo { Nome = a[2] }, a[1]) + " cor=" + Janela.CorDaArte(Janela.Carregar(Path.GetFullPath(Path.Combine(a[1], a[2] + "-fundo.jpg")), 200))); return; }
         if (a.Length > 1 && a[0] == "--exportar") { Janela.Mudo = true; new Application(); Console.WriteLine(new Janela().Exportar(Path.GetFullPath(a[1])) + " jogos exportados"); return; }
+#endif
         if (a.Length > 0 && a[0] == "--rede") { Janela.Mudo = true; new Application(); var x = new Janela(); x.BuscarArtes(); Rede.Montar(p => x.Exportar(p, false)); return; }
-        if (a.Length > 0 && (a[0] == "--abrir" || a[0] == "--vigiar")) { var cfg = Config.Ler(); if (a[0] == "--vigiar") Rede.AoLigar(); else Environment.ExitCode = Rede.Abrir(Config.Lista(cfg, "pastas"), Config.Lista(cfg, "ignorar"), a.Contains("--mostrar"), a.Length > 2 && a[1] == "--item" ? a[2] : null); return; }
+        bool mostrar = false;
+#if TESTE
+        mostrar = a.Contains("--mostrar"); // diz o que abriria, sem abrir
+#endif
+        if (a.Length > 0 && (a[0] == "--abrir" || a[0] == "--vigiar")) { var cfg = Config.Ler(); if (a[0] == "--vigiar") Rede.AoLigar(); else Environment.ExitCode = Rede.Abrir(Config.Lista(cfg, "pastas"), Config.Lista(cfg, "ignorar"), mostrar, a.Length > 2 && a[1] == "--item" ? a[2] : null); return; }
         if (a.Length > 0 && a[0] == "--este-pc") { Environment.ExitCode = EstePc.Rodar(a); return; }
         if (a.Length > 0 && a[0] == "--nada") { Environment.ExitCode = 1; return; } // item que só leva dados: se alguém o abrir, a transmissão acaba na hora
         if (a.Length > 2 && a[0] == "--final") { int q; if (int.TryParse(a[1], out q)) Final.Esperar(q, a[2]); return; }
         if (a.Length > 0 && a[0] == "--config") { new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown }; Ajustes.Mostrar(false); return; }
+#if TESTE
         if (a.Length > 1 && a[0] == "--fotos-config") { new Application(); Ajustes.Fotos(Path.GetFullPath(a[1])); return; }
+#endif
         if (a.Length > 2 && a[0] == "--sunshine") { Janela.Mudo = true; new Application(); Console.WriteLine(new Janela().ListaSunshine(a[1], Path.GetFullPath(a[2])) + " jogos na lista do Sunshine"); return; }
+#if TESTE
         if (a.Length > 1 && a[0] == "--som") { // compõe e toca com volume zero, só para conferir
             var ap = new Application(); var am = new Ambiente(0); Ambiente.Compor(Path.GetFullPath(a[1])); am.Abrir(Path.GetFullPath(a[1])); int q = 0; var rl = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
             rl.Tick += delegate { am.Quadro(true); if (++q == 60) { Console.WriteLine("posicao=" + am.Posicao.ToString("0.0") + "s erro=" + (am.Erro ?? "nenhum")); ap.Shutdown(); } }; rl.Start(); ap.Run(); return;
         }
         if (a.Length > 1 && a[0] == "--teste") { Teste(a[1], a.Length > 2 ? a[2] : ""); return; }
+#endif
         // Abrir de novo substitui a instância anterior, para o Sunshine sempre acompanhar um processo vivo.
         bool novo; var sinal = new EventWaitHandle(false, EventResetMode.AutoReset, "MeusJogos_Fechar"); var trava = new Mutex(true, "MeusJogos_Unico", out novo);
         if (!novo) { sinal.Set(); try { if (!trava.WaitOne(6000)) return; } catch (AbandonedMutexException) { } sinal.Reset(); }
@@ -685,6 +701,7 @@ static class Programa {
         var th = new Thread(delegate() { sinal.WaitOne(); j.Dispatcher.BeginInvoke(new Action(j.Close)); }) { IsBackground = true }; th.Start();
         app.Run(j); Rede.Atualizar(); trava.ReleaseMutex();
     }
+#if TESTE
     static void Teste(string pasta, string parte) {
         Janela.Mudo = true; var app = new Application(); var j = new Janela { Left = -9000, Top = 0, Width = 1920, Height = 1080, ShowActivated = false, ShowInTaskbar = false, WindowStartupLocation = WindowStartupLocation.Manual };
         var passos = new List<KeyValuePair<string, Action>>(); if (parte == "" || parte == "jogos") { j.Listar(); passos.Add(new KeyValuePair<string, Action>("biblioteca", delegate { j.Mostrar(1); })); for (int i = 0; i < j.Jogos; i++) { int q = i; passos.Add(new KeyValuePair<string, Action>("jogo" + (q + 1).ToString("00"), delegate { j.Exemplo(q); })); } }
@@ -699,4 +716,5 @@ static class Programa {
         t.Tick += delegate { if (n >= 0) j.Foto(Path.Combine(pasta, passos[n].Key + ".png")); if (++n < passos.Count) passos[n].Value(); else { t.Stop(); j.Close(); } };
         t.Start(); app.Run(j);
     }
+#endif
 }

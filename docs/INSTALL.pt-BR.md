@@ -13,7 +13,7 @@
 3. **Não** abra portas no roteador.
 
 ## 2. PRISMA! no PC
-1. Compile: rode `pc\compilar.cmd`.
+1. Compile: rode `pc\compilar.cmd`. (`compilar.cmd teste` gera o `PRISMA-teste.exe`, com atalhos usados só nos testes.)
 2. Copie o `PRISMA.exe` para uma pasta só dele, por exemplo `C:\prisma\pc`. Se houver outras coisas nela, o passo 5 recusa.
 3. Abra. Na primeira vez aparecem os ajustes. Os jogos da Steam entram sozinhos; para os outros, use **Adicionar pasta** ou **Adicionar um jogo**. Clique em uma capa para escondê-la. Depois, **Salvar e começar**.
 4. Abra os ajustes de novo (engrenagem) e vá em **Este PC**.
