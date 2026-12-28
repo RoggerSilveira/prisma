@@ -1,12 +1,13 @@
 <p align="center"><img src="pc/prisma.png" width="128" alt="PRISMA! logo"></p>
 <h1 align="center">PRISMA!</h1>
-<p align="center">Play your PC games on a Nintendo Switch or a phone, at home or away, from a console-style menu that only shows games.</p>
+<h3 align="center">Play your PC games from anywhere without handing over your PC.</h3>
+<p align="center">On a phone or a Nintendo Switch, from a console-style menu that only shows games.</p>
 <p align="center"><a href="README.pt-BR.md">Português</a> · <a href="docs/INSTALL.md">Installation guide</a> · <a href="docs/VPN.md">Away from home (VPN)</a> · <a href="SECURITY.md">Security</a></p>
 
 > Work in progress. The Switch app builds but **has not been tested on a console yet**. The interface is currently in Portuguese; English is the next step.
 
 ## Why
-Streaming tools usually expose the whole desktop. With PRISMA! the device picks a game, plays it, and is not meant to reach anything else on the computer.
+Streaming a PC game usually hands over the whole PC: when the game closes or crashes, whoever holds the device lands on the desktop, with your files, browser and accounts. PRISMA! is built to close that gap. The device only gets a list of games, the screen is covered when anything else would show, and away from home the phone can only reach the game ports. It is not independently audited; see the [known limits](SECURITY.md#known-limits).
 
 ## The PC app
 A menu for the PC (C# / WPF). It finds Steam games and games in folders you choose, hands the list to [Sunshine](https://github.com/LizardByte/Sunshine), and covers the screen whenever something other than the game would show during a stream.

@@ -1,12 +1,13 @@
 <p align="center"><img src="pc/prisma.png" width="128" alt="Logo do PRISMA!"></p>
 <h1 align="center">PRISMA!</h1>
-<p align="center">Jogue os jogos do PC no Nintendo Switch ou no celular, em casa e fora, por um menu com cara de console que só mostra jogos.</p>
+<h3 align="center">Jogue os jogos do PC de qualquer lugar sem entregar o PC.</h3>
+<p align="center">No celular ou no Nintendo Switch, por um menu com cara de console que só mostra jogos.</p>
 <p align="center"><a href="README.md">English</a> · <a href="docs/INSTALL.pt-BR.md">Guia de instalação</a> · <a href="docs/VPN.pt-BR.md">Fora de casa (VPN)</a> · <a href="SEGURANCA.md">Segurança</a></p>
 
 > Em andamento. O app do Switch compila, mas **ainda não foi testado em um console**.
 
 ## Por quê
-Programas de transmissão costumam abrir a área de trabalho inteira. Com o PRISMA!, o aparelho escolhe um jogo, joga e não deve alcançar o resto do computador.
+Transmitir um jogo do PC costuma entregar o PC inteiro junto: quando o jogo fecha ou trava, quem está com o aparelho cai na área de trabalho, com seus arquivos, navegador e contas. O PRISMA! foi feito para fechar essa brecha. O aparelho só recebe uma lista de jogos, a tela é tapada quando outra coisa apareceria, e de fora de casa o celular só alcança as portas do jogo. Não houve auditoria independente; veja os [limites conhecidos](SEGURANCA.md#limites-conhecidos).
 
 ## O programa do PC
 Um menu para o PC (C# e WPF). Ele acha os jogos da Steam e os das pastas que você escolher, entrega a lista ao [Sunshine](https://github.com/LizardByte/Sunshine) e tapa a tela quando algo que não é o jogo apareceria na transmissão.
