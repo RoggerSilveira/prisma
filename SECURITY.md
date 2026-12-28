@@ -18,7 +18,7 @@ PRISMA! lets a device (Switch or phone) open games on a PC. The obvious risk is 
 | Protected folder | Only an administrator can replace the program |
 | App | Pins the PC's key at pairing and refuses any other; validates names and sizes of everything it receives |
 
-Guest mode (optional) also limits which games open and for how long. It is checked on the PC when a game is opened. The rules have automated tests, and from an iPhone a blocked game was refused and an allowed one opened; **closing the game when time runs out has not been tried yet**, and it does not restrict someone sitting at the PC.
+Guest mode (optional) also limits which games open and for how long. It is checked on the PC when a game is opened. The rules have automated tests; **it has not yet been confirmed with a real stream**, and it does not restrict someone sitting at the PC.
 
 ## Tests (2026-12-28)
 One Windows 11 PC, with the app in its Windows build. Unless noted, tests were run from the PC itself.
