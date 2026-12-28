@@ -1,7 +1,7 @@
 <p align="center"><img src="pc/prisma.png" width="128" alt="PRISMA! logo"></p>
 <h1 align="center">PRISMA!</h1>
 <p align="center">Play your PC games on a Nintendo Switch or a phone, at home or away, from a console-style menu that only shows games.</p>
-<p align="center"><a href="README.pt-BR.md">Português</a> · <a href="docs/INSTALL.md">Installation guide</a> · <a href="SECURITY.md">Security</a></p>
+<p align="center"><a href="README.pt-BR.md">Português</a> · <a href="docs/INSTALL.md">Installation guide</a> · <a href="docs/VPN.md">Away from home (VPN)</a> · <a href="SECURITY.md">Security</a></p>
 
 > Work in progress. The Switch app builds but **has not been tested on a console yet**. The interface is currently in Portuguese; English is the next step.
 

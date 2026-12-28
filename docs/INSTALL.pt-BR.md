@@ -31,17 +31,7 @@ Depois de atualizar o Sunshine, confira essa tela de novo.
 4. Escolha um jogo. Para voltar ao menu, segure **Back + Start**. Para terminar, feche o jogo ou encerre a sessão no Moonlight.
 
 ## 4. Fora de casa (Tailscale)
-O Tailscale cria uma rede só sua entre os aparelhos, sem abrir portas.
-1. Ligue a verificação em duas etapas na conta com que vai entrar (Google, Microsoft, GitHub ou Apple).
-2. Instale o [Tailscale](https://tailscale.com/download) no PC e no celular, com a mesma conta.
-3. No [painel](https://login.tailscale.com/admin):
-   - **Access controls**: cole [`vpn/tailscale-regras.hujson`](../vpn/tailscale-regras.hujson) no lugar de tudo, com os dois endereços dos seus aparelhos (aparecem em *Machines*). Salve.
-   - **Settings → Device management**: ligue *Device approval*.
-   - **Machines → o seu PC**: *Disable key expiry*, para ele não sair da rede com você fora.
-4. No celular, desligue o Wi-Fi, adicione o PC no Moonlight pelo endereço do Tailscale e jogue.
-5. Confira: `https://<endereço do PC no Tailscale>:47990` **não** pode abrir no celular.
-
-Comece com 720p e 10 Mbps, cerca de 4,5 GB de dados móveis por hora. O PC precisa estar ligado e acordado.
+Nenhuma porta é aberta no roteador. Siga o **[tutorial da VPN](VPN.pt-BR.md)**: conta, PC, celular, o texto exato para colar e como testar.
 
 ## 5. Nintendo Switch (desbloqueado)
 **O app ainda não foi publicado nem testado em um console.** O que há hoje são os arquivos do cartão SD:

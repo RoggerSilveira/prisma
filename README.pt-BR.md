@@ -1,7 +1,7 @@
 <p align="center"><img src="pc/prisma.png" width="128" alt="Logo do PRISMA!"></p>
 <h1 align="center">PRISMA!</h1>
 <p align="center">Jogue os jogos do PC no Nintendo Switch ou no celular, em casa e fora, por um menu com cara de console que só mostra jogos.</p>
-<p align="center"><a href="README.md">English</a> · <a href="docs/INSTALL.pt-BR.md">Guia de instalação</a> · <a href="SEGURANCA.md">Segurança</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="docs/INSTALL.pt-BR.md">Guia de instalação</a> · <a href="docs/VPN.pt-BR.md">Fora de casa (VPN)</a> · <a href="SEGURANCA.md">Segurança</a></p>
 
 > Em andamento. O app do Switch compila, mas **ainda não foi testado em um console**.
 
