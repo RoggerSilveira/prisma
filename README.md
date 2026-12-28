@@ -19,6 +19,11 @@ A menu for the PC (C# / WPF). It finds Steam games and games in folders you choo
 |---|---|
 | ![Games settings](docs/img/pc-games.jpg) | ![This PC settings](docs/img/pc-this-pc.jpg) |
 
+## Guest mode
+Lending the device to a child or a friend? Pick which games open and for how long. Everything else is refused by the PC, and the player is warned before time runs out. Nothing changes for whoever sits at the PC.
+
+![Guest mode settings](docs/img/pc-guest.jpg)
+
 ## The Switch app
 A fork of [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch) (GPL-3.0) with the same look. **Its code is not published yet.** The images below come from its Windows test build.
 

@@ -26,6 +26,12 @@ The PC app is in Portuguese for now, so button names are shown as they appear, w
 
 After a Sunshine update, check this screen again.
 
+### Guest mode (optional)
+Lock the PC first (step 2.5). In the settings open **Visitante** (guest), press **Ligar** (turn on), choose the time, click the games that are allowed and **Salvar**.
+- Moonlight still shows every name; a game that is not allowed does not open.
+- Time counts only while someone is streaming a game, adds up across games, and stays used until **Recomeçar o tempo** (restart the time).
+- When it runs out the game is closed, so unsaved progress can be lost. Warnings appear at 5 minutes, 1 minute and 10 seconds; a game in exclusive full screen may hide them.
+
 ## 3. Your phone, at home
 1. Install **Moonlight** from the App Store or Google Play (iPhone tested; Android not yet).
 2. With the phone on the same Wi-Fi, pick your PC (or add its local address).

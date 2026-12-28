@@ -31,8 +31,9 @@ class Ajustes : Window {
     readonly List<Avulso> novos = new List<Avulso>(); readonly HashSet<string> apagar = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public List<Jogo> Achados; readonly Dictionary<string, ImageSource> fotos = new Dictionary<string, ImageSource>();
     int pagina, versao; bool mudou, fechar;
+    Visitante.Regras visita; bool visitaEstava, zerarTempo;
 
-    readonly Grid raiz = new Grid(), camada = new Grid { Visibility = Visibility.Collapsed }; readonly StackPanel corpo = new StackPanel(); readonly ScrollViewer rolo; readonly TextBlock titulo, sub, estado; readonly Button[] menu = new Button[3]; readonly Button salvar, sair; readonly Border luz = new Border();
+    readonly Grid raiz = new Grid(), camada = new Grid { Visibility = Visibility.Collapsed }; readonly StackPanel corpo = new StackPanel(); readonly ScrollViewer rolo; readonly TextBlock titulo, sub, estado; readonly Button[] menu = new Button[4]; readonly Button salvar, sair; readonly Border luz = new Border();
     bool animar; bool entrando = true; readonly TranslateTransform passa = new TranslateTransform(), marcaY = new TranslateTransform(); readonly GradientStop tom = new GradientStop(Colors.Black, 1), mA = new GradientStop(Colors.Black, 0), mB = new GradientStop(Colors.Black, 1); readonly SolidColorBrush[] faces = { new SolidColorBrush(), new SolidColorBrush(), new SolidColorBrush(), new SolidColorBrush() }; readonly DropShadowEffect brilho = new DropShadowEffect { ShadowDepth = 0, BlurRadius = 26, Opacity = 0 }; Aparelhos.Tudo aparelhos;
     static readonly Style Claro = Janela.Estilo("#FF24303D", "#FF2E3D4D"), Vazio = Janela.Estilo("#00000000", "#00000000"), Forte = Janela.Estilo("#FFFFFFFF", "#FFFFFFFF");
 
@@ -46,7 +47,7 @@ class Ajustes : Window {
     }
 
     public Ajustes(bool primeira) {
-        this.primeira = primeira; cfg = Config.Ler(); Pastas = Config.Lista(cfg, "pastas"); Ocultos = new HashSet<string>(Config.Lista(cfg, "ignorar"), StringComparer.OrdinalIgnoreCase); animar = !Fotografando && SystemParameters.ClientAreaAnimation && !(cfg.ContainsKey("animacoes") && cfg["animacoes"] is bool && !(bool)cfg["animacoes"]);
+        this.primeira = primeira; cfg = Config.Ler(); Pastas = Config.Lista(cfg, "pastas"); Ocultos = new HashSet<string>(Config.Lista(cfg, "ignorar"), StringComparer.OrdinalIgnoreCase); visita = Visitante.De(cfg); visitaEstava = visita.Ligado; animar = !Fotografando && SystemParameters.ClientAreaAnimation && !(cfg.ContainsKey("animacoes") && cfg["animacoes"] is bool && !(bool)cfg["animacoes"]);
         Title = "PRISMA! ajustes"; Icon = Janela.Gema; Width = 1120; Height = 740; MinWidth = 900; MinHeight = 600; WindowStartupLocation = WindowStartupLocation.Manual; WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.CanMinimize; Background = P("#0A0C12"); FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI"); UseLayoutRounding = true;
         var area = SystemParameters.WorkArea; Width = Math.Min(Width, area.Width); Height = Math.Min(Height, area.Height); MinWidth = Math.Min(MinWidth, Width); MinHeight = Math.Min(MinHeight, Height); Left = area.Left + (area.Width - Width) / 2; Top = area.Top + (area.Height - Height) / 2; // sempre no monitor principal, inteira
 
@@ -54,8 +55,8 @@ class Ajustes : Window {
         luz.Background = new LinearGradientBrush(new GradientStopCollection { new GradientStop(C("#0A0C12"), 0), new GradientStop(C("#0A0C12"), .35), tom }, 75); Grid.SetColumnSpan(luz, 2); raiz.Children.Add(luz); var solto = Soltos(); Grid.SetColumnSpan(solto, 2); raiz.Children.Add(solto); raiz.Children.Add(Cristais());
         var lado = new StackPanel { Margin = new Thickness(18, 26, 14, 0) }; var marca = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 0, 30) };
         marca.Children.Add(new Image { Source = Janela.Gema, Height = 36 }); var pr = T("PRISMA!", 24, "#FFFFFF", true); pr.FontWeight = FontWeights.Bold; pr.Margin = new Thickness(12, 0, 0, 0); marca.Children.Add(pr); lado.Children.Add(marca);
-        string[] nomes = { "Jogos", "Aparelhos", "Este PC" }, figs = { "\uE7FC", "\uE772", "\uE7F4" }; var pilha = new StackPanel(); var itens = new Grid(); itens.Children.Add(new Border { Height = 50, CornerRadius = new CornerRadius(5), VerticalAlignment = VerticalAlignment.Top, RenderTransform = marcaY, Background = new LinearGradientBrush(new GradientStopCollection { mA, mB }, 0) }); itens.Children.Add(pilha);
-        for (int i = 0; i < 3; i++) { int n = i; menu[i] = B(Vazio, figs[i], nomes[i], delegate { Ir(n); }); menu[i].HorizontalContentAlignment = HorizontalAlignment.Left; menu[i].Height = 50; menu[i].Margin = new Thickness(0, 0, 0, 6); pilha.Children.Add(menu[i]); }
+        string[] nomes = { "Jogos", "Aparelhos", "Este PC", "Visitante" }, figs = { "\uE7FC", "\uE772", "\uE7F4", "\uE77B" }; var pilha = new StackPanel(); var itens = new Grid(); itens.Children.Add(new Border { Height = 50, CornerRadius = new CornerRadius(5), VerticalAlignment = VerticalAlignment.Top, RenderTransform = marcaY, Background = new LinearGradientBrush(new GradientStopCollection { mA, mB }, 0) }); itens.Children.Add(pilha);
+        for (int i = 0; i < 4; i++) { int n = i; menu[i] = B(Vazio, figs[i], nomes[i], delegate { Ir(n); }); menu[i].HorizontalContentAlignment = HorizontalAlignment.Left; menu[i].Height = 50; menu[i].Margin = new Thickness(0, 0, 0, 6); pilha.Children.Add(menu[i]); }
         lado.Children.Add(itens); raiz.Children.Add(lado);
 
         var dir = new Grid { Margin = new Thickness(26, 24, 0, 0) }; dir.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); dir.RowDefinitions.Add(new RowDefinition()); dir.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -115,7 +116,7 @@ class Ajustes : Window {
         Ate(marcaY, TranslateTransform.YProperty, n * 56, 380, Quica); rolo.ScrollToTop(); entrando = true; Desenhar();
         if (IsLoaded && antes != n) { Mover(passa, TranslateTransform.YProperty, n > antes ? 34 : -34, 0, 380, 0); foreach (UIElement e in new UIElement[] { corpo, titulo, sub }) Mover(e, OpacityProperty, 0, 1, 300, 0); }
     }
-    void Desenhar() { corpo.Children.Clear(); if (pagina == 0) Jogos(); else if (pagina == 1) DosAparelhos(); else DestePc(); if (pagina != 0 || Achados != null) entrando = false; }
+    void Desenhar() { corpo.Children.Clear(); if (pagina == 0) Jogos(); else if (pagina == 1) DosAparelhos(); else if (pagina == 2) DestePc(); else DaVisita(); if (pagina != 0 || Achados != null) entrando = false; }
     void Secao(string s) { var t = T(s, 14, "#8F98A0", true); t.Margin = new Thickness(0, 6, 0, 10); corpo.Children.Add(t); }
 
     void Jogos() {
@@ -140,7 +141,7 @@ class Ajustes : Window {
     int fila;
     // Chega de baixo, um depois do outro; só quando a página abre.
     void Chegar(UIElement e) { if (!entrando || !animar) return; int n = Math.Min(fila++, 14); var d = new TranslateTransform(); e.RenderTransform = d; Mover(e, OpacityProperty, 0, 1, 320, 60 + n * 32); Mover(d, TranslateTransform.YProperty, 26, 0, 460, 60 + n * 32); }
-    Button Cartao(string nome, ImageSource im, bool alto, bool oculto, Action alternar, Action tirar) {
+    Button Cartao(string nome, ImageSource im, bool alto, bool oculto, Action alternar, Action tirar, Func<bool> apagado = null, string sim = "No menu", string nao = "Escondido") {
         double w = 112, h = alto ? 168 : 112; bool capa = im is BitmapSource && alto && ((BitmapSource)im).PixelHeight > ((BitmapSource)im).PixelWidth * 1.2;
         var q = new Grid { Width = w, Height = h }; var fundo = new Border { CornerRadius = new CornerRadius(8), Background = new LinearGradientBrush(C("#2A3442"), C("#161B24"), 60) };
         if (capa) fundo.Background = new ImageBrush(im) { Stretch = Stretch.UniformToFill }; q.Children.Add(fundo);
@@ -150,8 +151,8 @@ class Ajustes : Window {
         var b = new Button { Style = Vazio, Content = s, Padding = new Thickness(5), Margin = new Thickness(0, 0, 10, 10), ToolTip = nome }; AutomationProperties.SetName(b, nome);
         veu.Opacity = oculto ? 1 : 0; n.Opacity = oculto ? .5 : 1; veu.IsHitTestVisible = false; Chegar(b);
         Action<double, double> tamanho = (t, luzir) => { Ate(zoom, ScaleTransform.ScaleXProperty, t, 200); Ate(zoom, ScaleTransform.ScaleYProperty, t, 200); Ate(aura, DropShadowEffect.OpacityProperty, luzir, 200); }; b.MouseEnter += delegate { tamanho(1.06, .9); }; b.MouseLeave += delegate { tamanho(1, 0); };
-        Action ver = delegate { Ate(veu, OpacityProperty, oculto ? 1 : 0, 220); Ate(n, OpacityProperty, oculto ? .5 : 1, 220); AutomationProperties.SetHelpText(b, oculto ? "Escondido" : "No menu"); }; ver();
-        b.Click += delegate { alternar(); oculto = Ocultos.Contains(nome); ver(); Mover(zoom, ScaleTransform.ScaleXProperty, .9, b.IsMouseOver ? 1.06 : 1, 380, 0, Quica); Mover(zoom, ScaleTransform.ScaleYProperty, .9, b.IsMouseOver ? 1.06 : 1, 380, 0, Quica); };
+        Action ver = delegate { Ate(veu, OpacityProperty, oculto ? 1 : 0, 220); Ate(n, OpacityProperty, oculto ? .5 : 1, 220); AutomationProperties.SetHelpText(b, oculto ? nao : sim); }; ver();
+        b.Click += delegate { alternar(); oculto = apagado != null ? apagado() : Ocultos.Contains(nome); ver(); Mover(zoom, ScaleTransform.ScaleXProperty, .9, b.IsMouseOver ? 1.06 : 1, 380, 0, Quica); Mover(zoom, ScaleTransform.ScaleYProperty, .9, b.IsMouseOver ? 1.06 : 1, 380, 0, Quica); };
         if (tirar != null) { var x = new Button { Style = Janela.Estilo("#E6202733", "#E6202733"), Content = G("\uE74D", 14, "#FFFFFF"), Width = 30, Height = 30, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6), ToolTip = "Tirar da lista" }; AutomationProperties.SetName(x, "Tirar " + nome); x.Click += (o, e) => { e.Handled = true; tirar(); }; q.Children.Add(x); }
         return b;
     }
@@ -206,10 +207,28 @@ class Ajustes : Window {
             B(Claro, l ? "\uE711" : "\uE73E", l ? "Desligar" : "Ligar", delegate { try { EstePc.LigarLista(!l); Dizer(l ? "Lista automática desligada" : "Lista automática ligada"); } catch (Exception e) { Dizer("Não consegui: " + e.Message, true); } Desenhar(); }));
     }
 
+    // ---------------------------------------------------------------- visitante
+    void DaVisita() {
+        titulo.Text = "Visitante"; sub.Text = "Para emprestar o aparelho: só os jogos marcados abrem, pelo tempo que você escolher. Aqui no PC nada muda.";
+        bool trancado = EstePc.Trancado || Fotografando, on = visita.Ligado;
+        if (!trancado) Bloco(false, "Tranque a transmissão antes", "Sem a tranca, o aparelho ainda alcança a área de trabalho, e o modo visitante não protege nada.", B(Claro, "\uE72E", "Ir para Este PC", delegate { Ir(2); }));
+        if (trancado || on) Bloco(on, on ? "Modo visitante ligado" : "Modo visitante desligado", on ? "Vale para o que for aberto pelo Switch ou celular, depois de salvar." : "Todos os jogos abrem, sem limite de tempo.",
+            B(Claro, on ? "\uE711" : "\uE73E", on ? "Desligar" : "Ligar", delegate { visita.Ligado = !visita.Ligado; Mexeu(); Desenhar(); }));
+        Secao("TEMPO"); var w = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
+        int[] tempos = { 0, 30, 60, 120 }; string[] rotulos = { "Sem limite", "30 min", "1 hora", "2 horas" };
+        for (int i = 0; i < tempos.Length; i++) { int m = tempos[i]; bool este = visita.Minutos == m; w.Children.Add(B(este ? Forte : Claro, null, rotulos[i], delegate { if (visita.Minutos != m) { visita.Minutos = m; Mexeu(); Desenhar(); } }, este ? "#0E1119" : "#E6EAEE")); }
+        corpo.Children.Add(w); double usado = zerarTempo ? 0 : Visitante.Usado();
+        if (visita.Minutos > 0) { var u = new WrapPanel { Margin = new Thickness(0, 0, 0, 14) }; var tx = T("Já usado: " + (int)(usado / 60) + " min", 16, "#B7C0C9"); tx.Margin = new Thickness(0, 10, 16, 0); u.Children.Add(tx); u.Children.Add(B(Claro, "\uE72C", "Recomeçar o tempo", delegate { zerarTempo = true; Mexeu(); Desenhar(); })); corpo.Children.Add(u); }
+        if (Achados == null) { Secao("JOGOS LIBERADOS"); corpo.Children.Add(T("Procurando…", 16, "#B7C0C9")); return; }
+        var jogos = Todos().Where(j => !Ocultos.Contains(j.Nome)).ToList(); int liberados = jogos.Count(j => visita.Jogos.Contains(Rede.Id(j.Nome)));
+        Secao(liberados + (liberados == 1 ? " JOGO LIBERADO" : " JOGOS LIBERADOS") + "   ·   CLIQUE PARA LIBERAR");
+        fila = 0; var g = new WrapPanel(); foreach (Jogo j in jogos) { string id = Rede.Id(j.Nome); Func<bool> fora = () => !visita.Jogos.Contains(id); g.Children.Add(Cartao(j.Nome, Foto(j), true, fora(), delegate { if (!visita.Jogos.Remove(id)) visita.Jogos.Add(id); Mexeu(); Desenhar(); }, null, fora, "Liberado", "Bloqueado")); } corpo.Children.Add(g);
+    }
+
     // ---------------------------------------------------------------- jogos
     void Buscar() {
         int v = ++versao; var ps = Pastas.ToList(); var th = new Thread(delegate() { List<Jogo> r; try { r = Biblioteca.Buscar(ps, new List<string>(), Capas); } catch (Exception e) { Console.WriteLine("Busca: " + e.Message); r = new List<Jogo>(); }
-            try { Dispatcher.BeginInvoke(new Action(delegate { if (v != versao) return; Achados = r; if (pagina == 0) Desenhar(); })); } catch { } }) { IsBackground = true }; th.SetApartmentState(ApartmentState.STA); th.Start();
+            try { Dispatcher.BeginInvoke(new Action(delegate { if (v != versao) return; Achados = r; if (pagina == 0 || pagina == 3) Desenhar(); })); } catch { } }) { IsBackground = true }; th.SetApartmentState(ApartmentState.STA); th.Start();
     }
     void EscolherPasta() {
         using (var d = new System.Windows.Forms.FolderBrowserDialog { Description = "Escolha a pasta onde ficam os jogos", ShowNewFolderButton = false }) if (d.ShowDialog(new Dono { Handle = new WindowInteropHelper(this).Handle }) == System.Windows.Forms.DialogResult.OK) { string e = PorPasta(d.SelectedPath); if (e != null) Dizer(e, true); }
@@ -252,10 +271,11 @@ class Ajustes : Window {
     // ---------------------------------------------------------------- salvar e sair
     public bool Salvar() {
         try {
-            if (!cfg.ContainsKey("titulo")) cfg["titulo"] = "PRISMA!"; cfg["pastas"] = Pastas.ToArray(); cfg["ignorar"] = Ocultos.ToArray();
+            if (!cfg.ContainsKey("titulo")) cfg["titulo"] = "PRISMA!"; cfg["pastas"] = Pastas.ToArray(); cfg["ignorar"] = Ocultos.ToArray(); Visitante.Por(cfg, visita);
             foreach (string n in apagar) File.Delete(Path.Combine(Config.Avulsos, n + ".lnk"));
             if (novos.Count > 0) { Directory.CreateDirectory(Config.Avulsos); dynamic sh = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")); foreach (Avulso n in novos) { dynamic k = sh.CreateShortcut(Path.Combine(Config.Avulsos, n.Nome + ".lnk")); k.TargetPath = n.Alvo; k.Arguments = n.Args ?? ""; k.WorkingDirectory = Path.GetDirectoryName(n.Alvo); k.Save(); } }
             Config.Gravar(cfg);
+            if (zerarTempo || visita.Ligado && !visitaEstava) Visitante.Gravar(0); visitaEstava = visita.Ligado; zerarTempo = false;
         } catch (Exception e) { Dizer("Não consegui salvar: " + e.Message, true); return false; }
         apagar.Clear(); novos.Clear(); mudou = false; brilho.BeginAnimation(DropShadowEffect.OpacityProperty, null); brilho.Opacity = 0; Rede.Atualizar(); if (primeira) { fechar = true; Close(); return true; } Buscar(); Dizer("Salvo. O Switch recebe a lista em instantes"); return true;
     }
@@ -280,6 +300,6 @@ class Ajustes : Window {
         Action<string, bool, Action<Ajustes>> f = (nome, prim, antes) => {
             var j = new Ajustes(prim); j.Achados = Biblioteca.Buscar(j.Pastas, new List<string>(), Capas); j.aparelhos = Aparelhos.Ver(); antes(j); var c = (UIElement)j.Content; j.Content = null; var q = new Border { Child = c, Width = 1120, Height = 740 }; System.Windows.Documents.TextElement.SetFontFamily(q, j.FontFamily); q.Measure(new Size(1120, 740)); q.Arrange(new Rect(0, 0, 1120, 740)); q.UpdateLayout();
             var r = new RenderTargetBitmap(1120, 740, 96, 96, PixelFormats.Pbgra32); r.Render(q); var e = new PngBitmapEncoder(); e.Frames.Add(BitmapFrame.Create(r)); using (var a = File.Create(Path.Combine(pasta, nome + ".png"))) e.Save(a); };
-        f("aj1", false, j => j.Ir(0)); f("aj2", false, j => j.Ir(1)); f("aj3", false, j => j.Ir(2)); f("aj5", true, j => { j.Ir(0); j.Mexeu(); }); f("aj6", false, j => { j.Ir(0); j.mudou = true; j.Sair(); });
+        f("aj1", false, j => j.Ir(0)); f("aj2", false, j => j.Ir(1)); f("aj3", false, j => j.Ir(2)); f("aj5", true, j => { j.Ir(0); j.Mexeu(); }); f("aj4", false, j => { j.visita = new Visitante.Regras { Ligado = true, Minutos = 60, Jogos = j.Achados.Take(3).Select(x => Rede.Id(x.Nome)).ToList() }; j.Ir(3); }); f("aj6", false, j => { j.Ir(0); j.mudou = true; j.Sair(); });
     }
 }

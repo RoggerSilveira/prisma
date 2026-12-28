@@ -24,6 +24,12 @@
 
 Depois de atualizar o Sunshine, confira essa tela de novo.
 
+### Modo visitante (opcional)
+Tranque o PC antes (passo 2.5). Nos ajustes, abra **Visitante**, aperte **Ligar**, escolha o tempo, clique nos jogos liberados e em **Salvar**.
+- O Moonlight continua mostrando todos os nomes; o jogo que não está liberado não abre.
+- O tempo só conta enquanto alguém está jogando pela transmissão, soma todos os jogos e fica gasto até você usar **Recomeçar o tempo**.
+- Quando acaba, o jogo é fechado, e o que não foi salvo pode se perder. Há avisos aos 5 minutos, 1 minuto e 10 segundos; um jogo em tela cheia exclusiva pode escondê-los.
+
 ## 3. Celular em casa
 1. Instale o **Moonlight** pela loja (testado no iPhone; no Android ainda não).
 2. No mesmo Wi-Fi, escolha o seu PC (ou digite o endereço local).

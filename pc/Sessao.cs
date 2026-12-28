@@ -72,6 +72,9 @@ class Sessao : Form {
     HashSet<int> velhos = new HashSet<int>(); readonly HashSet<int> jaTiveram = new HashSet<int>(); Jogo jogo; string pasta; bool visto, comJanela, saindo; double inicio = -1, janelaDesde = -1, semJanela = -1, falta = -1;
     public string Nome { get { return jogo == null ? "" : Rede.Id(jogo.Nome); } } public bool Falhou, Achou; public string Motivo = "";
 
+    // modo visitante: confere antes de abrir e conta o tempo enquanto alguém está assistindo
+    Visitante.Regras vis = new Visitante.Regras(); double usado, marcado = -1; bool contando; readonly System.Windows.Forms.Timer tv = new System.Windows.Forms.Timer { Interval = 1000 };
+
     Sessao(Func<Jogo> achar, List<string> pastas, Func<Jogo, string> arte, Action<Jogo> abrir) {
         this.pastas = pastas; this.abrir = abrir; this.arte = arte; Text = "PRISMA! sessao"; ShowInTaskbar = false; FormBorderStyle = FormBorderStyle.None; IntPtr z = Handle; if (!RegisterHotKey(z, 1, 7, 0x87)) Console.WriteLine("Atalho de fechar ocupado");
         g = new Guarda("PRISMA!", "Procurando o jogo…", pid => Vivos.Do(pasta, pid), () => Vivos.Maior(Vivos.Processos(pasta)), m => { Motivo = m; Falhou = m != "local" && !comJanela; Sair(); });
@@ -83,13 +86,32 @@ class Sessao : Form {
         }) { IsBackground = true }; th.SetApartmentState(ApartmentState.STA); th.Start();
     }
     protected override void SetVisibleCore(bool v) { base.SetVisibleCore(false); }
-    protected override void Dispose(bool d) { if (d) { t.Dispose(); tc.Dispose(); g.Dispose(); } base.Dispose(d); }
+    protected override void Dispose(bool d) { if (d) { t.Dispose(); tc.Dispose(); tv.Dispose(); if (contando) Visitante.Gravar(usado); g.Dispose(); } base.Dispose(d); }
 
     void Comecar(Jogo j) {
         if (saindo) return; if (j == null) { if (Motivo == "") Motivo = "numero desconhecido"; Sair(); return; } Achou = true; jogo = j;
+        vis = Visitante.De(Config.Ler()); usado = Visitante.Usado();
+        string veto = Config.Estragado ? "Os ajustes do PRISMA! estão com erro. Abra-os no PC." : Visitante.Veto(vis, Rede.Id(j.Nome), usado);
+        if (veto != null) { Recusar(j, veto); return; }
         string p = PastaDe(j, pastas); if (p == null) { Falhou = true; Motivo = "sem pasta propria"; Sair(); return; } // sem saber o que é do jogo, não dá para proteger a tela
         pasta = p.TrimEnd('\\') + "\\"; g.Vestir(j.Nome, arte(j), "Abrindo o jogo…"); AguardarControle();
     }
+
+    void Recusar(Jogo j, string porque) {
+        Motivo = porque; g.Vestir(j.Nome, arte(j), porque); var espera = new System.Windows.Forms.Timer { Interval = 5000 };
+        espera.Tick += delegate { espera.Dispose(); Sair(); }; espera.Start();
+    }
+    void Contar() {
+        if (!vis.Ligado || vis.Minutos <= 0) return; contando = true;
+        tv.Tick += delegate {
+            if (saindo) { tv.Stop(); return; } double ag = rel.Elapsed.TotalSeconds, passou = marcado < 0 ? 0 : ag - marcado; marcado = ag; if (!Guarda.Transmitindo() || !comJanela) return;
+            double antes = usado; if (passou > 0 && !avisei) { avisei = true; Faixa.Mostrar("Modo visitante: restam " + Math.Max(1, (int)Math.Ceiling((vis.Minutos * 60 - usado) / 60)) + " min"); }
+            usado += passou; string a = Visitante.Aviso(vis, antes, usado); if (a != null) Faixa.Mostrar(a);
+            if ((int)usado / 5 != (int)antes / 5) Visitante.Gravar(usado);
+            if (Visitante.Acabou(vis, usado)) { Visitante.Gravar(usado); Fechar("tempo de visitante"); }
+        }; tv.Start();
+    }
+    bool avisei;
 
     // O Windows leva uns 5 s para criar o controle depois do primeiro sinal do aparelho, e o que se aperta nesse meio-tempo se perde.
     // Por isso ele nasce aqui, com a tela tapada. Sem controle em 20 s, ou com Enter no teclado do aparelho, o jogo abre assim mesmo.
@@ -106,7 +128,7 @@ class Sessao : Form {
     void Abrir() {
         foreach (Process x in Process.GetProcesses()) using (x) velhos.Add(x.Id);
         try { Final.Chamar(Rede.Pasta, pasta); abrir(jogo); } catch (Exception e) { Falhou = true; Motivo = "abrir: " + e.Message; Sair(); return; }
-        inicio = rel.Elapsed.TotalSeconds; t.Start();
+        inicio = rel.Elapsed.TotalSeconds; t.Start(); Contar();
     }
 
     static bool Recente(IEnumerable<int> p) { foreach (int i in p) try { using (Process x = Process.GetProcessById(i)) if ((DateTime.Now - x.StartTime).TotalSeconds < 45) return true; } catch { } return false; }
@@ -130,8 +152,8 @@ class Sessao : Form {
         t.Interval = g.Dentro ? 1000 : 250; // com o jogo na frente, pesa menos
     }
     // Volta ao menu na hora: o segundo processo tapa a tela e termina de fechar o jogo com calma.
-    void Fechar() {
-        if (saindo) return; Motivo = "pedido"; g.Cobrir("Fechando o jogo…"); t.Stop(); saindo = true;
+    void Fechar(string motivo = "pedido") {
+        if (saindo) return; Motivo = motivo; g.Cobrir("Fechando o jogo…"); t.Stop(); saindo = true;
         if (pasta != null && !Final.Passar(true)) Vivos.Fechar(pasta, 3.5); // o Sunshine só espera 5 s
         Application.ExitThread();
     }

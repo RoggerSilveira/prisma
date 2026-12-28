@@ -19,6 +19,11 @@ Um menu para o PC (C# e WPF). Ele acha os jogos da Steam e os das pastas que voc
 |---|---|
 | ![Ajustes de jogos](docs/img/pc-games.jpg) | ![Este PC](docs/img/pc-this-pc.jpg) |
 
+## Modo visitante
+Vai emprestar o aparelho para uma criança ou um amigo? Escolha quais jogos abrem e por quanto tempo. O resto o PC recusa, e quem joga é avisado antes de o tempo acabar. Para quem está no PC, nada muda.
+
+![Ajustes do modo visitante](docs/img/pc-guest.jpg)
+
 ## O app do Switch
 Uma variação do [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch) (GPL-3.0) com a mesma cara. **O código dele ainda não foi publicado.** As imagens abaixo são da versão de teste no Windows.
 

@@ -38,6 +38,10 @@ static class Rede {
             string artes = Arq("artes"); int n = exportar(artes);
             var js = new JavaScriptSerializer(); var cat = js.Deserialize<Dictionary<string, object>>(File.ReadAllText(Path.Combine(artes, "catalogo.json"), Encoding.UTF8));
             var ids = ((System.Collections.IEnumerable)cat["jogos"]).Cast<Dictionary<string, object>>().Select(j => (string)j["id"]).ToList();
+            var vis = Visitante.De(Config.Ler());
+            if (vis.Ligado) { // o app só recebe o que o visitante pode abrir
+                ids = ids.Where(vis.Jogos.Contains).ToList(); cat["jogos"] = ((System.Collections.IEnumerable)cat["jogos"]).Cast<Dictionary<string, object>>().Where(j => ids.Contains((string)j["id"])).ToList();
+            }
             var arqs = new List<string>(); foreach (string id in ids) foreach (string s in new[] { "-capa.jpg", "-fundo.jpg", "-faixa.jpg", "-logo.png" }) if (File.Exists(Path.Combine(artes, id + s))) arqs.Add(id + s);
             var p = new MemoryStream(); var w = new BinaryWriter(p);
             foreach (string a in arqs) { byte[] nome = Encoding.ASCII.GetBytes(a), b = File.ReadAllBytes(Path.Combine(artes, a)); w.Write(nome.Length); w.Write(nome); w.Write(b.Length); w.Write(b); }
