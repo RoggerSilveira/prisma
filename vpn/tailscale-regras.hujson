@@ -1,0 +1,25 @@
+// PRISMA!: o celular so alcanca o jogo no PC. Todo o resto fica bloqueado.
+// Troque os dois numeros pelos que aparecem na lista de aparelhos do Tailscale.
+{
+  "hosts": {
+    "pc":      "100.0.0.1",
+    "celular": "100.0.0.2",
+  },
+  "grants": [
+    {
+      "src": ["celular"],
+      "dst": ["pc"],
+      "ip":  ["tcp:47984", "tcp:47989", "tcp:48010", "udp:47998-48010"],
+    },
+  ],
+  // Se um dia uma mudanca abrir o que nao deve, o Tailscale recusa salvar.
+  "tests": [
+    {
+      "src":    "celular",
+      "proto":  "tcp",
+      "accept": ["pc:47984", "pc:47989", "pc:48010"],
+      "deny":   ["pc:47990", "pc:445", "pc:135", "pc:3389"],
+    },
+    { "src": "pc", "proto": "tcp", "deny": ["celular:80", "celular:443"] },
+  ],
+}

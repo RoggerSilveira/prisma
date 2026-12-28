@@ -1,0 +1,12 @@
+*.exe
+*.nro
+*.wav
+*.log
+*.png
+!pc/prisma.png
+**/ensaio-pc/
+capas*/
+sons/
+rede/
+dados*/
+*.json
