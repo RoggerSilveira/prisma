@@ -16,7 +16,7 @@ O PRISMA! deixa um aparelho (Switch ou celular) abrir jogos de um PC. O risco ó
 | Pasta protegida | Só administrador troca o programa |
 | App | Guarda a chave do PC no pareamento e recusa outro; valida nomes e tamanhos de tudo que recebe |
 
-O modo visitante (opcional) ainda limita quais jogos abrem e por quanto tempo. A conferência é feita no PC na hora de abrir o jogo. As regras têm testes automáticos. Em 28/12, numa transmissão de verdade pelo iPhone, o jogo foi fechado quando o tempo acabou; **a recusa de um jogo bloqueado ainda não foi confirmada numa transmissão**. O modo visitante não restringe quem está sentado no PC.
+O modo visitante (opcional) ainda limita quais jogos abrem e por quanto tempo. A conferência é feita no PC na hora de abrir o jogo. As regras têm testes automáticos. Em 28/12, numa transmissão de verdade pelo iPhone, o jogo foi fechado quando o tempo acabou, e um jogo não liberado foi recusado. O modo visitante não restringe quem está sentado no PC.
 
 ## Testes feitos (28/12/2026)
 Ambiente: um PC com Windows 11, com o app na versão Windows. Os testes da tabela partiram do próprio PC.
